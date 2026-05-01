@@ -8,7 +8,7 @@ A ChatGPT-style chatbot built with **Next.js 16**, **React 19**, **Tailwind CSS 
 
 - ChatGPT-style UI with streaming responses
 - Multi-turn conversation memory
-- Model selector (Gemini 2.0 Flash / 2.5 Flash / 2.5 Pro)
+- Model selector (Gemini 2.5 Flash / Flash-Lite / Pro)
 - Stop / abort an in-progress response
 - Copy assistant replies to clipboard
 - Dark mode (follows system preference)

@@ -15,7 +15,7 @@ type ChatRequestBody = {
   model?: string;
 };
 
-const DEFAULT_MODEL = "gemini-2.0-flash";
+const DEFAULT_MODEL = "gemini-2.5-flash";
 const SYSTEM_PROMPT =
   "You are a helpful, concise assistant. Answer in the same language the user writes in (English, Urdu, Hindi, Roman Urdu, etc.). Format responses with markdown when useful.";
 
