@@ -146,21 +146,21 @@ export default function Home() {
   const showWelcome = messages.length === 0;
 
   return (
-    <div className="flex flex-col flex-1 h-screen">
-      <header className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-4 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur sticky top-0 z-10">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-white font-bold">
+    <div className="flex flex-col flex-1 h-dvh">
+      <header className="flex items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 px-3 sm:px-4 py-2.5 bg-white/70 dark:bg-zinc-900/70 backdrop-blur sticky top-0 z-10">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-white font-bold shrink-0">
             C
           </div>
-          <h1 className="text-lg font-semibold">Chatbot</h1>
+          <h1 className="text-lg font-semibold hidden sm:block">Chatbot</h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <select
             aria-label="Model"
             value={model}
             onChange={(e) => setModel(e.target.value)}
             disabled={isStreaming}
-            className="text-sm rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 disabled:opacity-50"
+            className="text-sm rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2 py-2 max-w-[55vw] sm:max-w-none truncate focus:outline-none focus:ring-2 focus:ring-emerald-500 disabled:opacity-50"
           >
             {MODELS.map((m) => (
               <option key={m.id} value={m.id}>
@@ -172,33 +172,35 @@ export default function Home() {
             type="button"
             onClick={clearChat}
             disabled={isStreaming || messages.length === 0}
-            className="text-sm rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed"
+            aria-label="New chat"
+            className="text-sm rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
           >
-            New chat
+            <span className="hidden sm:inline">New chat</span>
+            <span aria-hidden className="sm:hidden">+</span>
           </button>
         </div>
       </header>
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-3xl px-4 py-6">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain">
+        <div className="mx-auto max-w-3xl px-3 sm:px-4 py-4 sm:py-6">
           {showWelcome ? (
-            <div className="flex flex-col items-center text-center mt-12 sm:mt-24">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-white text-2xl font-bold mb-4">
+            <div className="flex flex-col items-center text-center mt-6 sm:mt-24">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-white text-xl sm:text-2xl font-bold mb-4">
                 C
               </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+              <h2 className="text-xl sm:text-3xl font-semibold tracking-tight">
                 How can I help you today?
               </h2>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2">
+              <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 px-2">
                 Ask anything — in English, Urdu, Roman Urdu, ya kisi bhi zubaan mein.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-8 w-full max-w-xl">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-6 sm:mt-8 w-full max-w-xl">
                 {SUGGESTIONS.map((s) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => sendMessage(s)}
-                    className="text-left rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-3 text-sm hover:border-emerald-400 hover:shadow-sm transition"
+                    className="text-left rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-3 text-sm hover:border-emerald-400 active:bg-zinc-50 dark:active:bg-zinc-800 hover:shadow-sm transition"
                   >
                     {s}
                   </button>
@@ -261,8 +263,8 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="border-t border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur">
-        <form onSubmit={onSubmit} className="mx-auto max-w-3xl px-4 py-3">
+      <div className="border-t border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur pb-[env(safe-area-inset-bottom)]">
+        <form onSubmit={onSubmit} className="mx-auto max-w-3xl px-3 sm:px-4 py-2.5 sm:py-3">
           <div className="flex items-end gap-2 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 shadow-sm focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/30 transition">
             <textarea
               ref={textareaRef}
@@ -272,13 +274,14 @@ export default function Home() {
               placeholder="Send a message..."
               rows={1}
               disabled={isStreaming}
-              className="flex-1 resize-none bg-transparent outline-none text-[15px] leading-6 max-h-[200px] disabled:opacity-60"
+              enterKeyHint="send"
+              className="flex-1 resize-none bg-transparent outline-none text-base leading-6 max-h-[160px] sm:max-h-[200px] disabled:opacity-60"
             />
             {isStreaming ? (
               <button
                 type="button"
                 onClick={stop}
-                className="rounded-lg bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 text-sm font-medium"
+                className="rounded-lg bg-red-500 hover:bg-red-600 active:bg-red-700 text-white px-4 py-2 text-sm font-medium min-h-[40px] shrink-0"
               >
                 Stop
               </button>
@@ -286,14 +289,15 @@ export default function Home() {
               <button
                 type="submit"
                 disabled={!input.trim()}
-                className="rounded-lg bg-emerald-500 hover:bg-emerald-600 disabled:bg-zinc-300 dark:disabled:bg-zinc-700 disabled:cursor-not-allowed text-white px-3 py-1.5 text-sm font-medium"
+                className="rounded-lg bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 disabled:bg-zinc-300 dark:disabled:bg-zinc-700 disabled:cursor-not-allowed text-white px-4 py-2 text-sm font-medium min-h-[40px] shrink-0"
               >
                 Send
               </button>
             )}
           </div>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-500 mt-2 text-center">
-            Press Enter to send, Shift+Enter for a new line. Powered by Google Gemini.
+          <p className="text-[11px] text-zinc-500 dark:text-zinc-500 mt-2 text-center px-2">
+            <span className="hidden sm:inline">Press Enter to send, Shift+Enter for a new line. </span>
+            Powered by Google Gemini.
           </p>
         </form>
       </div>
