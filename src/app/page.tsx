@@ -11,9 +11,9 @@ type Message = {
 };
 
 const MODELS = [
-  { id: "gpt-4o-mini", label: "GPT-4o mini (fast, cheap)" },
-  { id: "gpt-4o", label: "GPT-4o (smarter)" },
-  { id: "gpt-4.1-mini", label: "GPT-4.1 mini" },
+  { id: "gemini-2.0-flash", label: "Gemini 2.0 Flash (fast)" },
+  { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash (smarter)" },
+  { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro (most capable)" },
 ];
 
 const SUGGESTIONS = [
@@ -293,7 +293,7 @@ export default function Home() {
             )}
           </div>
           <p className="text-[11px] text-zinc-500 dark:text-zinc-500 mt-2 text-center">
-            Press Enter to send, Shift+Enter for a new line. Powered by OpenAI.
+            Press Enter to send, Shift+Enter for a new line. Powered by Google Gemini.
           </p>
         </form>
       </div>

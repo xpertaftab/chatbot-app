@@ -1,12 +1,14 @@
 # Chatbot
 
-A ChatGPT-style chatbot built with **Next.js 16**, **React 19**, **Tailwind CSS 4**, and the **OpenAI API**. Streams responses token-by-token, supports multi-turn conversation, model selection, dark mode, and is mobile responsive.
+A ChatGPT-style chatbot built with **Next.js 16**, **React 19**, **Tailwind CSS 4**, and the **Google Gemini API**. Streams responses token-by-token, supports multi-turn conversation, model selection, dark mode, and is mobile responsive.
+
+> Uses Google Gemini, which has a generous **free tier** — no billing required to get started. Get a key at https://aistudio.google.com/app/apikey.
 
 ## Features
 
 - ChatGPT-style UI with streaming responses
 - Multi-turn conversation memory
-- Model selector (gpt-4o-mini / gpt-4o / gpt-4.1-mini)
+- Model selector (Gemini 2.0 Flash / 2.5 Flash / 2.5 Pro)
 - Stop / abort an in-progress response
 - Copy assistant replies to clipboard
 - Dark mode (follows system preference)
@@ -21,14 +23,14 @@ A ChatGPT-style chatbot built with **Next.js 16**, **React 19**, **Tailwind CSS 
    npm install
    ```
 
-2. Copy the example env file and add your OpenAI API key:
+2. Copy the example env file and add your Gemini API key:
 
    ```bash
    cp .env.local.example .env.local
-   # then edit .env.local and set OPENAI_API_KEY=sk-...
+   # then edit .env.local and set GEMINI_API_KEY=...
    ```
 
-   Get a key at https://platform.openai.com/api-keys.
+   Get a **free** key at https://aistudio.google.com/app/apikey.
 
 3. Start the dev server:
 
@@ -43,13 +45,13 @@ A ChatGPT-style chatbot built with **Next.js 16**, **React 19**, **Tailwind CSS 
 1. Push this repo to GitHub.
 2. Import the repo at https://vercel.com/new.
 3. In **Project Settings → Environment Variables**, add:
-   - `OPENAI_API_KEY` = your key
+   - `GEMINI_API_KEY` = your key
 4. Deploy.
 
 ## Project structure
 
 - `src/app/page.tsx` — Chat UI (client component)
-- `src/app/api/chat/route.ts` — OpenAI streaming endpoint
+- `src/app/api/chat/route.ts` — Gemini streaming endpoint
 - `src/app/layout.tsx` — Root layout, fonts, metadata
 - `src/app/globals.css` — Tailwind + global styles
 
@@ -62,6 +64,6 @@ A ChatGPT-style chatbot built with **Next.js 16**, **React 19**, **Tailwind CSS 
 
 ## Security notes
 
-- `OPENAI_API_KEY` is read on the server only — it is never exposed to the browser.
+- `GEMINI_API_KEY` is read on the server only — it is never exposed to the browser.
 - `.env.local` is gitignored; do not commit your real key.
 - Rotate your key immediately if it is ever exposed.
