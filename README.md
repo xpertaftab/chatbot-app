@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chatbot
 
-## Getting Started
+A ChatGPT-style chatbot built with **Next.js 16**, **React 19**, **Tailwind CSS 4**, and the **Google Gemini API**. Streams responses token-by-token, supports multi-turn conversation, model selection, dark mode, and is mobile responsive.
 
-First, run the development server:
+> Uses Google Gemini, which has a generous **free tier** — no billing required to get started. Get a key at https://aistudio.google.com/app/apikey.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- ChatGPT-style UI with streaming responses
+- Multi-turn conversation memory
+- Model selector (Gemini 2.5 Flash / Flash-Lite / Pro)
+- Stop / abort an in-progress response
+- Copy assistant replies to clipboard
+- Dark mode (follows system preference)
+- Mobile responsive
+- Replies in whatever language you write in (English, Urdu, Roman Urdu, etc.)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Install dependencies:
 
-## Learn More
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Copy the example env file and add your Gemini API key:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   cp .env.local.example .env.local
+   # then edit .env.local and set GEMINI_API_KEY=...
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   Get a **free** key at https://aistudio.google.com/app/apikey.
 
-## Deploy on Vercel
+3. Start the dev server:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npm run dev
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   Open http://localhost:3000.
+
+## Deploy to Vercel
+
+1. Push this repo to GitHub.
+2. Import the repo at https://vercel.com/new.
+3. In **Project Settings → Environment Variables**, add:
+   - `GEMINI_API_KEY` = your key
+4. Deploy.
+
+## Project structure
+
+- `src/app/page.tsx` — Chat UI (client component)
+- `src/app/api/chat/route.ts` — Gemini streaming endpoint
+- `src/app/layout.tsx` — Root layout, fonts, metadata
+- `src/app/globals.css` — Tailwind + global styles
+
+## Scripts
+
+- `npm run dev` — start dev server (Turbopack)
+- `npm run build` — production build
+- `npm run start` — run production build
+- `npm run lint` — ESLint
+
+## Security notes
+
+- `GEMINI_API_KEY` is read on the server only — it is never exposed to the browser.
+- `.env.local` is gitignored; do not commit your real key.
+- Rotate your key immediately if it is ever exposed.
